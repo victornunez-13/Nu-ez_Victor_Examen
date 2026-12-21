@@ -1,0 +1,218 @@
+{
+  "info": {
+    "name": "API de Registro de Vuelos",
+    "description": "Colección de pruebas para la API REST de gestión de vuelos (vuelos_db / puerto 3000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "vueloId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Listar todos los vuelos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Listar vuelos con filtros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos?search=LATAM&origen=UIO&destino=GYE&estado=programado&fecha_desde=2026-12-21&fecha_hasta=2026-12-25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "LATAM"
+            },
+            {
+              "key": "origen",
+              "value": "UIO"
+            },
+            {
+              "key": "destino",
+              "value": "GYE"
+            },
+            {
+              "key": "estado",
+              "value": "programado"
+            },
+            {
+              "key": "fecha_desde",
+              "value": "2026-12-21"
+            },
+            {
+              "key": "fecha_hasta",
+              "value": "2026-12-25"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Obtener vuelo por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos/{{vueloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos",
+            "{{vueloId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Crear vuelo (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero_vuelo\": \"LA1999\",\n  \"aerolinea\": \"LATAM Airlines\",\n  \"origen\": \"UIO\",\n  \"destino\": \"MAD\",\n  \"fecha_salida\": \"2026-12-26 19:00:00\",\n  \"fecha_llegada\": \"2026-12-27 12:30:00\",\n  \"estado\": \"programado\",\n  \"capacidad\": 250,\n  \"precio_base\": 780.50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Actualizar vuelo (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero_vuelo\": \"LA1999\",\n  \"aerolinea\": \"LATAM Airlines\",\n  \"origen\": \"UIO\",\n  \"destino\": \"MAD\",\n  \"fecha_salida\": \"2026-12-26 20:00:00\",\n  \"fecha_llegada\": \"2026-12-27 13:30:00\",\n  \"estado\": \"en_vuelo\",\n  \"capacidad\": 260,\n  \"precio_base\": 810.00\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos/{{vueloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos",
+            "{{vueloId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Eliminar vuelo (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos/{{vueloId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos",
+            "{{vueloId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. Prueba de error de validación (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero_vuelo\": \"INVALIDO\",\n  \"aerolinea\": \"\",\n  \"origen\": \"UIO\",\n  \"destino\": \"UIO\",\n  \"fecha_salida\": \"2026-12-26 20:00:00\",\n  \"fecha_llegada\": \"2026-12-26 18:00:00\",\n  \"estado\": \"volando\",\n  \"capacidad\": 0,\n  \"precio_base\": -50\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/vuelos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "vuelos"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
